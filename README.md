@@ -98,7 +98,7 @@ create_team_project.tcl   rebuilds the Vivado project
 
 ## How to build
 
-1. Open Vivado 2024.2 and go to the Tcl Console.
+1. Open Vivado and go to the Tcl Console.
 2. `cd` into this folder, then run `source create_team_project.tcl`.
 3. **Simulate:** set `tb_program` as the simulation top. Choose the program with
    `set_property generic {PROGRAM=2} [get_filesets sim_1]`, then run the behavioral simulation.
