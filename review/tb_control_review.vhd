@@ -1,4 +1,4 @@
--- Assisted verification supplement for Valeria Lindado. Team RTL is unchanged.
+-- Valeria Lindado. Team RTL is unchanged.
 library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
