@@ -5,7 +5,7 @@ A 16-bit multicycle RISC processor written in VHDL, simulated and implemented in
 ENGIN 341 final project, UMass Boston, Fall 2026.
 Team: Shaliah Fricas, Valeria Lindado, Jason Lu.
 
-## Design at a glance
+## Overall Design
 
 - 16-bit words and instructions, 8 general registers (R0 always reads 0)
 - Byte-addressed memory, so the PC goes up by 2 per instruction
