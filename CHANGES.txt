@@ -1,0 +1,11 @@
+Week 4 combined build: ORI (Valeria) + SRA (Shaliah) + XOR (Jason)
+
+design/cpu_pkg.vhd   added ALU_XOR = 0111 and PROGRAM_XOR (program 5)
+design/alu.vhd       added the XOR case, removed the old "left for extension" comments
+review/tb_xor_program.vhd    new, XOR program test (expects 9, 0, 5, 15, 65523 and 58 cycles)
+review/tb_control_review.vhd updated: opcode 1000 now expects the SRA path (S0-S1-S2-S4),
+                             R-type loop covers funct 7 (XOR), ENABLE_ORI defaults to true
+create_team_project.tcl      also adds all review testbenches to the simulation sources
+
+Programs (generic PROGRAM on tb_program or cpu_top):
+1 = Program 1 (88 cycles), 2 = Program 2 (369), 3 = ORI (110), 4 = SRA (54), 5 = XOR (58)

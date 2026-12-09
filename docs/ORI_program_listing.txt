@@ -1,0 +1,29 @@
+PC byte  Word  Assembly
+  0      1050  ADDI r1, r0, 16
+  2      9281  ORI r2, r1, 1
+  4      4080  SW r2, 0(r0)
+  6      90E0  ORI r3, r0, 32
+  8      40C2  SW r3, 2(r0)
+ 10      913F  ORI r4, r0, 63
+ 12      4104  SW r4, 4(r0)
+ 14      9140  ORI r5, r0, 0
+ 16      4146  SW r5, 6(r0)
+ 18      11BE  ADDI r6, r0, -2
+ 20      9DC1  ORI r7, r6, 1
+ 22      41C8  SW r7, 8(r0)
+ 24      9240  ORI r1, r1, 0
+ 26      404A  SW r1, 10(r0)
+ 28      9491  ORI r2, r2, 17
+ 30      408C  SW r2, 12(r0)
+ 32      903F  ORI r0, r0, 63
+ 34      90C0  ORI r3, r0, 0
+ 36      40CE  SW r3, 14(r0)
+ 38      9920  ORI r4, r4, 32
+ 40      4110  SW r4, 16(r0)
+ 42      915F  ORI r5, r0, 31
+ 44      4152  SW r5, 18(r0)
+ 46      9B60  ORI r5, r5, 32
+ 48      4154  SW r5, 20(r0)
+ 50      9D80  ORI r6, r6, 0
+ 52      4196  SW r6, 22(r0)
+ 54      7000  HALT
