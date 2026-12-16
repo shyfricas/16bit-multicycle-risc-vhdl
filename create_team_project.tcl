@@ -42,7 +42,8 @@ add_files -fileset sim_1 [list \
     "$here/review/tb_ori_datapath.vhd" \
     "$here/review/tb_ori_program.vhd" \
     "$here/review/tb_sra_program.vhd" \
-    "$here/review/tb_xor_program.vhd"]
+    "$here/review/tb_xor_program.vhd" \
+    "$here/review/tb_bubble_program.vhd"]
 set_property top tb_program [get_filesets sim_1]
 set_property top_lib xil_defaultlib [get_filesets sim_1]
 
@@ -52,4 +53,5 @@ set_property -name {xsim.simulate.runtime} -value {100us} -objects [get_filesets
 update_compile_order -fileset sources_1
 update_compile_order -fileset sim_1
 
-puts "Project ready. Simulation top = tb_program (Program 1). Synthesis top = board_top (Program 2)."
+puts "Project ready. Programs: 1, 2, 3 ORI, 4 SRA, 5 XOR, 6 bubble sort."
+puts " Simulation top = tb_program (Program 1). Synthesis top = board_top (Program 2)."

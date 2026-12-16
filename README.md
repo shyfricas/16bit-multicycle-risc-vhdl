@@ -5,6 +5,16 @@ A 16-bit multicycle RISC processor written in VHDL, simulated and implemented in
 ENGIN 341 final project, UMass Boston, Fall 2026.
 Team: Shaliah Fricas, Valeria Lindado, Jason Lu.
 
+## Videos and presentation
+
+The videos are too large for GitHub, so they are kept on SharePoint (UMass Boston sign-in may be required).
+
+| Link | What's there |
+| --- | --- |
+| [Simulation recordings](https://liveumb-my.sharepoint.com/:f:/g/personal/shaliah_fricas001_umb_edu/IgCyxfbjLb8uRps5EF_Z8z1zATcRH3z46NIeCVmSTKkgCjQ?e=GveFz1) | Vivado runs of Program 1, Program 2 and the bonus bubble sort, showing data memory and the PASS messages |
+| [Board demo](https://liveumb-my.sharepoint.com/:f:/r/personal/shaliah_fricas001_umb_edu/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fshaliah%5Ffricas001%5Fumb%5Fedu%2FDocuments%2FENIGN341%5FFinalProject%2F341FinalProject%2FDemo&share=cgrcno7DtPMIQKJkMHzLMj9FEgUDEQsubsumeTVEJXwyTRzzOg) | Program 2 running on the Zybo (2 min 35 s) |
+| [Final presentation](https://liveumb-my.sharepoint.com/:f:/r/personal/shaliah_fricas001_umb_edu/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fshaliah%5Ffricas001%5Fumb%5Fedu%2FDocuments%2FENIGN341%5FFinalProject%2F341FinalProject%2FFinalPresentation&share=cgrI01D6bm7iRajT97N91lMjEgUDMDtP8DbGrufQKvSvKpz%2DlA) | Recorded team presentation (about 19 minutes, because the board demo plays inside it) and the slides as a PDF |
+
 ## Overall Design
 
 - 16-bit words and instructions, 8 general registers (R0 always reads 0)
@@ -37,6 +47,7 @@ Team: Shaliah Fricas, Valeria Lindado, Jason Lu.
 | **1001** | **ORI** | zero-extended immediate |
 
 Extension instructions: **ORI** (Valeria Lindado), **SRA** (Shaliah Fricas), **XOR** (Jason Lu).
+Bonus program: **bubble sort**, written with the existing instructions (no new hardware).
 
 ### Cycles per instruction
 
@@ -60,6 +71,7 @@ All testbenches pass in behavioral simulation.
 | 3 | ORI test | 12 words checked | 110 |
 | 4 | SRA test | 65532, 32764, 6, 65535, 65534 | 54 |
 | 5 | XOR test | 9, 0, 5, 15, 65523 | 58 |
+| 6 | Bonus: bubble sort of 9, 3, 14, 1, 7, 5 | 1, 3, 5, 7, 9, 14 | 699 |
 
 ### Implementation (routed `board_top`, Program 2, 8 ns constraint)
 
@@ -88,18 +100,33 @@ Full reports are in [`reports/`](reports), and the results write-up is in [`docs
 ```
 design/        processor and board wrapper VHDL
 sim/           unit testbenches and the program testbench (tb_program, generic PROGRAM)
-review/        program and review testbenches (ORI, SRA, XOR, control, fetch)
+review/        program and review testbenches (ORI, SRA, XOR, bubble sort, control, fetch)
 constraints/   zybo_cpu.xdc
 reports/       Vivado timing and utilization reports
-docs/          results write-up and program listings
-videos/        simulation recordings of Programs 1 and 2
+docs/          results write-up, ORI and bubble sort listings
+videos/        links to the simulation, demo and presentation videos
 create_team_project.tcl   rebuilds the Vivado project
 ```
 
 ## How to build
 
-1. Open Vivado and go to the Tcl Console.
-2. `cd` into this folder, then run `source create_team_project.tcl`.
-3. **Simulate:** set `tb_program` as the simulation top. Choose the program with
-   `set_property generic {PROGRAM=2} [get_filesets sim_1]`, then run the behavioral simulation.
-4. **Board:** set `board_top` as the design top, then run Generate Bitstream and program the Zybo.
+1. Open Vivado 2024.2 and go to the Tcl Console (no project open).
+2. `cd` into this folder (forward slashes on Windows), then run `source create_team_project.tcl`.
+   This creates `vivado_proj/engin341_cpu.xpr` with every design, testbench and constraint file.
+3. **Simulate a program:** `tb_program` is the simulation top. Pick the program, then run:
+   ```tcl
+   set_property generic {PROGRAM=2} [get_filesets sim_1]
+   launch_simulation
+   run all
+   ```
+   Programs: 1 = Program 1, 2 = Program 2, 3 = ORI, 4 = SRA, 5 = XOR, 6 = bubble sort.
+4. **Extension and bonus testbenches** (`tb_ori_program`, `tb_sra_program`, `tb_xor_program`, `tb_bubble_program`)
+   don't have a `PROGRAM` generic, so clear it first or elaboration fails:
+   ```tcl
+   close_sim
+   set_property generic {} [get_filesets sim_1]
+   set_property top tb_bubble_program [get_filesets sim_1]
+   launch_simulation
+   run all
+   ```
+5. **Board:** `board_top` is the design top. Run Generate Bitstream and program the Zybo from Hardware Manager.

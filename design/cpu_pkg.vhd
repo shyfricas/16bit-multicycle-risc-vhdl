@@ -165,6 +165,38 @@ package cpu_pkg is
         14 => x"7000",  -- HALT
     others => x"7000");
     
+    -- Program 6 (bonus): bubble sort of {9, 3, 14, 1, 7, 5}, 28 instructions
+    constant PROGRAM_BUBBLE : mem_t := (
+        0 => x"1049",
+        1 => x"4040",
+        2 => x"1043",
+        3 => x"4042",
+        4 => x"104E",
+        5 => x"4044",
+        6 => x"1041",
+        7 => x"4046",
+        8 => x"1047",
+        9 => x"4048",
+        10 => x"1045",
+        11 => x"404A",
+        12 => x"118A",
+        13 => x"6C0D",
+        14 => x"0010",
+        15 => x"059E",
+        16 => x"6608",
+        17 => x"3500",
+        18 => x"3542",
+        19 => x"0B1E",
+        20 => x"6602",
+        21 => x"4540",
+        22 => x"4502",
+        23 => x"1482",
+        24 => x"5FF6",
+        25 => x"1DBE",
+        26 => x"5FF2",
+        27 => x"7000",
+        others => x"0000");
+
     function select_program(n : integer) return mem_t;
 
 end package;
@@ -173,7 +205,9 @@ package body cpu_pkg is
 
     function select_program(n : integer) return mem_t is
     begin
-        if n = 5 then
+        if n = 6 then
+            return PROGRAM_BUBBLE;
+        elsif n = 5 then
             return PROGRAM_XOR;
         elsif n = 4 then
             return PROGRAM_SRA;
